@@ -3,11 +3,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Choir harmony bank</title>
 <meta name="description" content="A shared song bank for choirs and singing groups, with four-part harmonies to play, mute, slow down and move to another key.">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#102c6b"><meta name="apple-mobile-web-app-title" content="Harmony">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@500;700;800&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#190c11);--ink:light-dark(#22090f,#fbecef);--soft:light-dark(#6d4a53,#cda9b2);--line:light-dark(#e6d3d8,#472732);--tint:light-dark(#faeef0,#281319);--robe:light-dark(#6d1230,#4d0c21);
---v0:light-dark(#c2185b,#ff8fb3);--v1:light-dark(#a85100,#ffb861);--v2:light-dark(#0b6f82,#5fd3e0);--v3:light-dark(#2b3fa0,#a3b5ff);--on:light-dark(#fff,#190c11)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:dark;--bg:#0a1630;--ink:#edf3ff;--soft:#a8badb;--line:#2a3d66;--tint:#12234a;--robe:#2459c4;
+--v0:#ff8fb3;--v1:#ffb861;--v2:#5fd3e0;--v3:#b3bfff;--on:#0a1630}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.5 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
 .band{padding:22px max(4vw,16px)}.in{max-width:1240px;margin:auto}
@@ -23,8 +23,8 @@ input[type=range]{padding:0;border:0;background:none;width:100%}
 </style></head><body>
 
 <style>
-header{background:var(--robe);color:#fff}header .in{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:end;justify-content:space-between}
-header p{margin:6px 0 0;color:#ffdfe7}header .chk input{accent-color:#fff}
+header{background:#102c6b;color:#fff}header .in{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:end;justify-content:space-between}
+header p{margin:6px 0 0;color:#dbe7ff}header .chk input{accent-color:#fff}
 #transport{background:var(--tint);padding-block:12px}#play{background:var(--robe);color:#fff;border-color:var(--robe);min-width:104px;font-size:18px}
 #transport input[type=number]{width:68px}#tempo{width:130px;accent-color:var(--robe)}
 </style>
@@ -44,7 +44,7 @@ header p{margin:6px 0 0;color:#ffdfe7}header .chk input{accent-color:#fff}
 <details id="saveBox"><summary>Save the song that is open now</summary>
 <div class="grid"><label class="f">Title<input id="sTitle" maxlength="120" autocomplete="off"></label><label class="f">Artist or composer<input id="sArtist" maxlength="120" autocomplete="off"></label><label class="f">Version (optional)<input id="sVersion" maxlength="80" placeholder="Such as Easter 2027" autocomplete="off"></label><label class="f">Your name<input id="sBy" maxlength="60" autocomplete="name"></label></div>
 <div id="same" role="status"></div><div class="row" style="margin-top:12px"><button id="sNew">Save as a new song</button><button id="sUpd">Save changes to this song</button><button id="sPrev">Go back to the previous saved version</button></div><p id="saveOut" role="status" style="margin:8px 0 0"></p></details>
-<details><summary>Groups and settings</summary><p id="roleTxt"></p><label class="chk" id="modeRow"><input type="checkbox" id="mode">Leader approves new songs before singers see them</label>
+<details><summary>Groups and settings</summary><p id="roleTxt"></p><p id="offTxt" class="hint" hidden></p><button id="inst" hidden style="margin-bottom:12px">Install on this device</button><label class="chk" id="modeRow"><input type="checkbox" id="mode">Leader approves new songs before singers see them</label>
 <div class="row"><label class="f" style="flex:1 1 260px">Add a group with its link<input id="gLink" class="wide" autocomplete="off"></label><button id="gAdd">Add group</button><button id="gDel">Remove this group from this device</button></div><p id="gMsg" role="status" style="margin:8px 0 0"></p>
 <label class="chk" id="recRow"><input type="checkbox" id="recMode">Singers can send recordings to leaders</label><p class="hint">Songs in "This device" stay in this browser only. Clearing the browser's data removes them.</p></details>
 </div></div>
@@ -83,13 +83,16 @@ header p{margin:6px 0 0;color:#ffdfe7}header .chk input{accent-color:#fff}
 
 <style>
 #edit{background:var(--tint)}a{color:var(--v2);font-weight:700}.btn{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:6px 14px;border-radius:8px;background:var(--robe);color:#fff;font-weight:700;cursor:pointer}.btn input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}.btn:focus-within{outline:3px solid var(--v2);outline-offset:2px}#pw{overflow-x:auto;margin:14px 0}#piano{position:relative;height:150px}
-#piano button{position:absolute;top:0;padding:0;border-radius:0 0 6px 6px;border:1px solid #22090f;font-size:13px;display:flex;align-items:end;justify-content:center;padding-bottom:6px}
-#piano .w{background:#fff;color:#22090f;height:150px;width:44px}#piano .b{background:#22090f;color:#fff;height:92px;width:30px;z-index:1}#piano button:active{background:var(--v0);color:var(--on)}
+#piano button{position:absolute;top:0;padding:0;border-radius:0 0 6px 6px;border:1px solid #0a1630;font-size:13px;display:flex;align-items:end;justify-content:center;padding-bottom:6px}
+#piano .w{background:#fff;color:#0a1630;height:150px;width:44px}#piano .b{background:#0a1630;color:#fff;height:92px;width:30px;z-index:1}#piano button:active{background:var(--v0);color:var(--on)}
 [hidden]{display:none!important}textarea{width:100%;min-height:96px;resize:vertical}summary{font-weight:800;cursor:pointer;padding:10px 0}
 </style>
 <div class="band" id="edit"><div class="in"><h2>Melody</h2>
 <p>Pick a length and press the keys. New notes go after the outlined note. Tap any melody note above to select it.</p>
-<div class="row" style="margin-bottom:14px"><label class="btn" for="midi">Open a MIDI file<input type="file" id="midi" accept=".mid,.midi,audio/midi"></label><span>Hummed it? <a href="#tools">Turn the recording into notes first</a>.</span></div><p id="midiMsg" role="status"></p>
+<div class="row" style="margin-bottom:10px"><label class="btn" for="aud">Open a song or recording<input type="file" id="aud" accept="audio/*,video/mp4,video/quicktime,video/webm,.mp3,.wav,.m4a,.aac,.ogg,.opus,.flac,.webm,.mp4,.mov"></label><button id="hum">Hum it now</button><label class="btn" style="background:none;color:var(--ink);border:1px solid var(--soft)" for="midi">Open a MIDI file<input type="file" id="midi" accept=".mid,.midi,audio/midi"></label></div>
+<p class="hint">Use one voice with no music behind it. For a full song, <a href="#tools">take the vocal out first</a>. Your audio stays on this device.</p>
+<div id="audBox" class="row" hidden style="margin-bottom:12px"><label class="f">Start at (min:sec)<input id="aFrom" inputmode="numeric" style="width:110px"></label><label class="f">Stop at (min:sec)<input id="aTo" inputmode="numeric" style="width:110px"></label><button id="aGo">Turn into four parts</button></div>
+<p id="midiMsg" role="status"></p><div id="fixBox" class="row" hidden style="margin-bottom:14px"><b>Rhythm wrong?</b><button id="fHalf">Halve all lengths</button><button id="fDbl">Double all lengths</button></div>
 <div class="row"><label class="f">Length of new notes<select id="len"><option value="0.5">Half beat</option><option value="1">1 beat</option><option value="1.5">1½ beats</option><option value="2">2 beats</option><option value="3">3 beats</option><option value="4">4 beats</option></select></label>
 <button id="rest">Add rest</button><button id="undo">Undo</button><button id="redo">Redo</button></div>
 <div id="pw"><div id="piano"></div></div>
@@ -111,12 +114,12 @@ header p{margin:6px 0 0;color:#ffdfe7}header .chk input{accent-color:#fff}
 </div></div>
 
 <style>
-#tools{background:var(--robe);color:#fff}#tools p{color:#ffdfe7}#tools ol{list-style:none;margin:18px 0 0;padding:0}
+#tools{background:#102c6b;color:#fff}#tools p{color:#dbe7ff}#tools ol{list-style:none;margin:18px 0 0;padding:0}
 #tools li{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr) 232px;gap:6px 28px;align-items:center;padding:16px 0;border-top:1px solid #ffffff55}
 #routes section{padding:14px 0;border-top:1px solid #ffffff55;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,4fr);gap:8px 28px;align-items:start}#routes ol{margin:0;display:flex;flex-wrap:wrap;gap:8px 26px}#routes li{display:block;position:relative;border:0;padding:0;max-width:210px;line-height:1.35}#routes li+li::before{content:"→";position:absolute;left:-21px;top:12px;font-weight:800}#routes li a{font-size:16px;padding:4px 12px;margin:0 0 4px}
 @media(max-width:640px){#routes section{grid-template-columns:minmax(0,1fr)}#routes ol{flex-direction:column;gap:22px}#routes li{max-width:none}#routes li+li::before{content:"↓";left:14px;top:-23px}}
-#tools h3{margin:0;font-size:21px;line-height:1.2;font-weight:800}#tools li p{margin:0;color:#fff}#tools small{display:block;font-size:15px;color:#ffdfe7}
-#tools li a{display:inline-flex;align-items:center;min-height:44px;padding:6px 16px;border-radius:8px;background:#fff;color:#6d1230;text-decoration:none;font-weight:800}#tools :focus-visible{outline-color:#fff}
+#tools h3{margin:0;font-size:21px;line-height:1.2;font-weight:800}#tools li p{margin:0;color:#fff}#tools small{display:block;font-size:15px;color:#dbe7ff}
+#tools li a{display:inline-flex;align-items:center;min-height:44px;padding:6px 16px;border-radius:8px;background:#fff;color:#143a8a;text-decoration:none;font-weight:800}#tools :focus-visible{outline-color:#fff}
 @media(max-width:640px){#tools li{grid-template-columns:minmax(0,1fr)}#tools li a{justify-self:start;margin-top:6px}}
 </style>
 <div class="band" id="tools"><div class="in"><h2>What do you have?</h2><p>Find your starting point and follow the steps in order.</p><div id="routes"></div><h2 style="margin-top:34px">Free tools for each job</h2><ol id="jobs"></ol>
@@ -181,11 +184,11 @@ function readMidi(buf){const d=new DataView(buf),u=new Uint8Array(buf),str=(o,n)
  return{notes:notes.filter(n=>n.e>n.s).map(n=>({p:n.p,v:n.v,s:n.s/div,e:n.e/div,a:sec(n.s),z:sec(n.e)})),bpm:tm[0]?.us?6e7/tm[0].us:120,sig}}
 function toMelody(m,lead){let ok=[];const w=n=>n.v*(n.z-n.a);for(const n of m.notes.filter(n=>n.z-n.a>.07).sort((a,b)=>w(b)-w(a)))if(!ok.some(k=>Math.min(k.z,n.z)-Math.max(k.a,n.a)>.5*(n.z-n.a)))ok.push(n);
  ok.sort((a,b)=>a.a-b.a);if(!ok.length)return null;
- const off=ok.reduce((x,n)=>x+Math.abs(n.s*2-Math.round(n.s*2))/2,0)/ok.length,grid=off<.06;let bpm=m.bpm;
+ const off=ok.reduce((x,n)=>x+Math.abs(n.s*2-Math.round(n.s*2))/2,0)/ok.length,grid=!m.free&&off<.06;let bpm=m.bpm;
  if(!grid){const io=ok.slice(1).map((n,i)=>n.a-ok[i].a);let best=1e9;for(let b=60;b<=140;b++){const e=io.reduce((x,t)=>{const g=t*b/30;return x+Math.min(1,Math.abs(g-Math.max(1,Math.round(g))))},0)/(io.length||1)+Math.abs(Math.log2(b/92))*.06;if(e<best){best=e;bpm=b}}}
  const mel=[],q=x=>Math.round(x*2)/2,b0=grid?q(ok[0].s):0;if(grid&&b0>0)mel.push({p:null,d:Math.min(b0%16,16)});
  ok.forEach((n,i)=>{const nx=ok[i+1],beat=(t0,t1,s0,s1)=>grid?q(s1)-q(s0):q((t1-t0)*bpm/60);let len=Math.max(.5,beat(n.a,n.z,n.s,n.e)),gap=nx?Math.max(.5,beat(n.a,nx.a,n.s,nx.s)):len;if(gap-len<1)len=gap;if(len>gap)len=gap;if(!nx)len=Math.max(1,len);for(let d=Math.min(len,16);mel.push({p:n.p,d})&&len>16;)len=16;if(gap>len&&nx)mel.push({p:null,d:Math.min(16,gap-len)})});
- let c=0;const cut=mel.filter(n=>(c+=n.d)<=256),ps=cut.filter(n=>n.p!=null).map(n=>n.p).sort((a,b)=>a-b),med=ps[ps.length>>1],mid=(RANGE[lead][0]+RANGE[lead][1])/2;let sh=Math.round((mid-med)/12)*12;const fix=p=>{p+=sh;while(p<36)p+=12;while(p>84)p-=12;return p};
+ let c=0;const cut=mel.filter(n=>(c+=n.d)<=512),ps=cut.filter(n=>n.p!=null).map(n=>n.p).sort((a,b)=>a-b),med=ps[ps.length>>1],mid=(RANGE[lead][0]+RANGE[lead][1])/2;let sh=Math.round((mid-med)/12)*12;const fix=p=>{p+=sh;while(p<36)p+=12;while(p>84)p-=12;return p};
  return{mel:cut.map(n=>n.p==null?n:{...n,p:fix(n.p)}),bpm:Math.max(40,Math.min(180,Math.round(bpm))),grid,shift:sh/12,cut:cut.length<mel.length}}
 function writeMidi(parts,tempo,bpb){const vl=n=>{const o=[n&127];while(n>>=7)o.unshift(n&127|128);return o},b4=n=>[n>>>24,n>>>16&255,n>>>8&255,n&255],tx=s=>[...s].map(c=>c.charCodeAt(0)),trk=d=>[...tx('MTrk'),...b4(d.length+4),...d,0,255,47,0],us=Math.round(6e7/tempo);
  const T=[trk([0,255,81,3,us>>16,us>>8&255,us&255,0,255,88,4,bpb,2,24,8])];
@@ -202,17 +205,32 @@ const tune=mel=>{const p=mel.filter(n=>n.p!=null).map(n=>n.p);return p.slice(1,2
 const plain=s=>String(s).normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').replace(/\b(the|a|an)\b/g,' ').replace(/ +/g,' ').trim();
 function alike(a,b){a=plain(a);b=plain(b);if(!a||!b)return 0;if(a===b)return 1;const g=s=>{const m=new Map();s=' '+s+' ';for(let i=0;i<s.length-1;i++){const k=s.slice(i,i+2);m.set(k,(m.get(k)||0)+1)}return m},x=g(a),y=g(b);let c=0,n=0;for(const[k,v]of x){n+=v;c+=Math.min(v,y.get(k)||0)}for(const v of y.values())n+=v;const d=2*c/n;return Math.min(a.length,b.length)>=4&&(' '+a+' ').includes(' '+b+' ')||Math.min(a.length,b.length)>=4&&(' '+b+' ').includes(' '+a+' ')?Math.max(d,.8):d}
 function matches(songs,title,artist,tn){return songs.map(s=>{const t=title?alike(title,s.title):0,same=tn&&tn.split(' ').length>=8&&s.tune&&tn.split(' ').slice(0,12).join(' ')===String(s.tune).split(' ').slice(0,12).join(' ');return{s,same,score:Math.max(t+(artist&&t>.5?alike(artist,s.artist)*.1:0),same?.95:0)}}).filter(m=>m.score>=.62).sort((a,b)=>b.score-a.score).slice(0,5)}
-function tidy(d){if(!d||!Array.isArray(d.mel))return null;let c=0;const mel=d.mel.filter(n=>n&&(n.p==null||Number.isInteger(n.p)&&n.p>=36&&n.p<=84)&&typeof n.d==='number'&&n.d>=.25&&n.d<=16&&n.d*4%1===0&&(c+=n.d)<=256).map(n=>({p:n.p??null,d:n.d}));if(!mel.length)return null;
- return{mel,chords:(Array.isArray(d.chords)?d.chords:[]).slice(0,100).map(x=>String(x??'').slice(0,40)),bpb:d.bpb===3?3:4,tempo:Math.max(40,Math.min(180,Math.round(+d.tempo)||90)),lead:[0,1,2,3].includes(d.lead)?d.lead:0,style:['choir','close','held'].includes(d.style)?d.style:'choir',key:/^(\d|1[01]),[01]$/.test(d.key)?d.key:'auto'}}
+function tidy(d){if(!d||!Array.isArray(d.mel))return null;let c=0;const mel=d.mel.filter(n=>n&&(n.p==null||Number.isInteger(n.p)&&n.p>=36&&n.p<=84)&&typeof n.d==='number'&&n.d>=.25&&n.d<=16&&n.d*4%1===0&&(c+=n.d)<=512).map(n=>({p:n.p??null,d:n.d}));if(!mel.length)return null;
+ return{mel,chords:(Array.isArray(d.chords)?d.chords:[]).slice(0,180).map(x=>String(x??'').slice(0,40)),bpb:d.bpb===3?3:4,tempo:Math.max(40,Math.min(180,Math.round(+d.tempo)||90)),lead:[0,1,2,3].includes(d.lead)?d.lead:0,style:['choir','close','held'].includes(d.style)?d.style:'choir',key:/^(\d|1[01]),[01]$/.test(d.key)?d.key:'auto'}}
+function yin(x,sr,onP){const W=Math.round(sr*.04),L=Math.ceil(sr/65),l0=Math.floor(sr/1050),hop=Math.round(sr/100),N=Math.max(0,Math.floor((x.length-W-L)/hop)),f=new Float32Array(N),c=new Float32Array(N),e=new Float32Array(N),d=new Float32Array(L+1);
+ for(let i=0;i<N;i++){const o=i*hop;let s=0;for(let j=0;j<W;j++)s+=x[o+j]*x[o+j];e[i]=Math.sqrt(s/W);c[i]=1;if(e[i]<.0008)continue;let run=0,t=-1,bl=l0,bv=9;d[0]=1;
+  for(let l=1;l<=L;l++){let v=0;for(let j=0;j<W;j+=2){const q=x[o+j]-x[o+j+l];v+=q*q}run+=v;d[l]=run?v*l/run:1}
+  for(let l=l0;l<L;l++){if(d[l]<bv){bv=d[l];bl=l}if(d[l]<.12){while(l+1<L&&d[l+1]<d[l])l++;t=l;break}}if(t<0)t=bl;
+  const a=d[t-1],b=d[t],g=d[t+1],k=a+g-2*b,sh=k>0?Math.max(-1,Math.min(1,(a-g)/(2*k))):0;f[i]=sr/(t+sh);c[i]=b;if(onP&&i%500===0)onP(i/N)}
+ return{f,c,e}}
+function toNotes({f,c,e}){const N=f.length;if(!N)return null;const so=[...e].sort((a,b)=>a-b),loud=so[Math.floor(N*.95)],gate=Math.max(.002,loud*.06),m=new Float32Array(N).fill(-1);let nl=0,nv=0;
+ for(let i=0;i<N;i++)if(e[i]>gate){nl++;if(c[i]<.25){nv++;m[i]=69+12*Math.log2(f[i]/440)}}
+ const med=m.map((v,i)=>{if(v<0)return v;const w=[];for(let j=Math.max(0,i-3);j<=Math.min(N-1,i+3);j++)if(m[j]>=0)w.push(m[j]);w.sort((a,b)=>a-b);return w[w.length>>1]});
+ let X=0,Y=0;med.forEach(v=>{if(v>=0){X+=Math.cos(2*Math.PI*v);Y+=Math.sin(2*Math.PI*v)}});const tune=Math.atan2(Y,X)/2/Math.PI;
+ const lo=34,K=62,C=3.2,cost=new Float64Array(K+1),back=[];for(let i=0;i<N;i++){let b=0;for(let s=1;s<=K;s++)if(cost[s]<cost[b])b=s;const bc=cost[b]+C,bk=new Uint8Array(K+1);for(let s=0;s<=K;s++){if(cost[s]<=bc)bk[s]=s;else{cost[s]=bc;bk[s]=b}cost[s]+=s===K?(med[i]<0?0:1.2):med[i]<0?.7:Math.min(4,(med[i]-tune-lo-s)**2)}back.push(bk);}
+ let s=0;for(let k=1;k<=K;k++)if(cost[k]<cost[s])s=k;const path=new Array(N);for(let i=N-1;i>=0;i--){path[i]=s;s=back[i][s]}
+ const E=e.map((_,i)=>{let a=0,n=0;for(let j=Math.max(0,i-1);j<=Math.min(N-1,i+1);j++){a+=e[j];n++}return a/n}),out=[];
+ for(let i=0;i<N;){let j=i;while(j<N&&path[j]===path[i])j++;if(path[i]<K){const cuts=[i];for(let k=i+8;k<j-7;k++){let l=0,q=0,min=true;for(let z=Math.max(cuts.at(-1),k-15);z<k;z++)l=Math.max(l,E[z]);for(let z=k+1;z<Math.min(j,k+16);z++)q=Math.max(q,E[z]);for(let z=k-4;z<=k+4;z++)if(E[z]<E[k])min=false;if(min&&E[k]<.5*Math.min(l,q)){cuts.push(k);k+=8}}cuts.push(j);for(let z=0;z<cuts.length-1;z++){const a=cuts[z],b=cuts[z+1];if(b-a>=8){let v=0;for(let y=a;y<b;y++)v+=e[y];out.push({p:path[i]+lo,a:a/100,z:b/100,s:a/50,e:b/50,v:1})}}}i=j}
+ return{notes:out,bpm:120,sig:0,free:true,clear:nl?nv/nl:0}}
 /*END*/
 {
-const JOBS=[['Turn humming into notes','Press record, hum one line with no backing, then download the MIDI file.','Runs in the browser. Uses AI.','Basic Pitch','https://basicpitch.spotify.com/'],
-['Split a song in the browser','Gives you a vocal track and a music-only track.','Free for 1 file a day, up to 10 minutes.','Vocal Remover','https://vocalremover.org/'],
+const JOBS=[['Split a song in the browser','Gives you a vocal track and a music-only track.','Free for 1 file a day, up to 10 minutes.','Vocal Remover','https://vocalremover.org/'],
 ['Split songs without a daily limit','Does the same job on your own computer. Slower on older machines.','Windows, Mac and Linux.','Ultimate Vocal Remover','https://ultimatevocalremover.com/'],
 ['Find the chords of a song','Look up the song, then type its chords into the bars above.','Free for about 4 songs a day.','Chordify','https://chordify.net/'],
 ['Hear a recorded choir','Open the saved MIDI file and set each part to a choir voice. Sings ahh, ooh and mmm.','Free app for Windows, Mac and Linux. Add the free Muse Choir sound.','MuseScore Studio','https://musescore.org/en/download'],
 ['Have the parts sung with words','Open the saved MIDI file, add a voice, then type the lyrics.','Windows, Mac and Linux. Takes some learning.','OpenUtau','https://github.com/openutau/OpenUtau'],
-['Record yourself on top','Import the music-only track and record each part on its own track.','Windows, Mac and Linux. No phone version.','Audacity','https://www.audacityteam.org/']];
+['Record yourself on top','Import the music-only track and record each part on its own track.','Windows, Mac and Linux. No phone version.','Audacity','https://www.audacityteam.org/'],
+['Try another note finder','If this page gets too many notes wrong, put the vocal in here, download the MIDI file and open it above.','Free, in the browser. Uses AI.','Basic Pitch','https://basicpitch.spotify.com/']];
 const $=i=>document.getElementById(i),PX=46,RH=13,KEY='harmony-bank-editor-1',esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const fresh=()=>({mel:SONGS[0].mel,chords:SONGS[0].chords,bpb:4,tempo:96,lead:0,style:'choir',key:'auto',from:1,to:0,loop:false,count:true,click:false,sound:'piano',song:0,sel:0,len:1,shift:0,loaded:null,name:'Ode to Joy',mix:V.map(()=>({vol:80,mute:false,solo:false}))});
 let S=fresh(),H,K,hist=[],fut=[];
@@ -222,10 +240,10 @@ function edit(f){const b=pick();f();if(pick()===b)return render();hist.push(b);i
 function swap(a,b){if(!a.length)return;b.push(pick());Object.assign(S,JSON.parse(a.pop()));render()}
 const endBar=()=>S.to?Math.min(S.to,barsOf(S)):barsOf(S);
 const lk=n=>{const j=JOBS.find(j=>j[3]===n);return j?`<a href="${j[4]}" target="_blank" rel="noopener">${n}</a>`:`<a href="#edit">This page</a>`};
-$('routes').innerHTML=[['A full song',[['Vocal Remover','Get a vocal file and a music-only file.'],['Basic Pitch','Put in the vocal file. Download the MIDI.'],['','Open the MIDI and check the notes and chords.'],['Audacity','Sing your part over the music-only file.']]],
-['A vocal only',[['Basic Pitch','Put in the vocal. Download the MIDI.'],['','Open the MIDI and check the notes and chords.']]],
-['Music only',[['Chordify','Look up the song to find its chords.'],['Basic Pitch','Hum the tune yourself. Download the MIDI.'],['','Open the MIDI, then type in the chords.'],['Audacity','Sing your part over the music.']]],
-['A tune in your head',[['Basic Pitch','Press record and hum. Download the MIDI.'],['','Open the MIDI and check the notes and chords.']]]].map(([t,s])=>`<section><h3>${t}</h3><ol>${s.map(([n,x])=>`<li>${lk(n)}<br>${x}</li>`).join('')}</ol></section>`).join('');
+$('routes').innerHTML=[['A full song',[['Vocal Remover','Get a vocal file and a music-only file.'],['','Open the vocal file and check the notes and chords.'],['Audacity','Sing your part over the music-only file.']]],
+['A vocal only',[['','Open the file and check the notes and chords.']]],
+['Music only',[['Chordify','Look up the song to find its chords.'],['','Hum the tune, then type in the chords.'],['Audacity','Sing your part over the music.']]],
+['A tune in your head',[['','Press Hum it now, then check the notes and chords.']]]].map(([t,s])=>`<section><h3>${t}</h3><ol>${s.map(([n,x])=>`<li>${lk(n)}<br>${x}</li>`).join('')}</ol></section>`).join('');
 $('jobs').innerHTML=JOBS.map(([a,b,c,n,u])=>`<li><h3>${a}</h3><p>${b}<small>${c}</small></p><a href="${u}" target="_blank" rel="noopener">${n}</a></li>`).join('');
 $('song').innerHTML='<option value="-1" hidden>From the song bank</option>'+SONGS.map((s,i)=>`<option value="${i}">${esc(s.name)}</option>`).join('');
 $('key').innerHTML='<option value="auto"></option>'+[0,1].map(m=>SH.map((_,t)=>`<option value="${t},${m}">${nm(t,{t,m})} ${m?'minor':'major'}</option>`).join('')).join('');
@@ -283,7 +301,7 @@ $('suggest').onclick=()=>edit(()=>{S.chords=suggest(S,K)});
 const oct=d=>()=>edit(()=>{if(S.mel.every(n=>n.p==null||n.p+d>=36&&n.p+d<=84))S.mel=S.mel.map(n=>n.p==null?n:{...n,p:n.p+d})});$('octU').onclick=oct(12);$('octD').onclick=oct(-12);
 const show=()=>{const n=place(S.mel)[S.sel],s=$('sc');if(!n)return;const x=n.s*PX;if(x<s.scrollLeft||x+n.d*PX>s.scrollLeft+s.clientWidth)s.scrollLeft=x-s.clientWidth/2};
 const beep=p=>{if(p!=null&&!run){audio();tone(au.c.currentTime+.01,.45,p,au.k)}};
-const add=p=>{if(total(S.mel)+S.len>256)return;edit(()=>{const m=[...S.mel];m.splice(S.sel+1,0,{p,d:S.len});S.mel=m;S.sel++});beep(p);show()};
+const add=p=>{if(total(S.mel)+S.len>512)return;edit(()=>{const m=[...S.mel];m.splice(S.sel+1,0,{p,d:S.len});S.mel=m;S.sel++});beep(p);show()};
 const alter=f=>{if(!S.mel[S.sel])return;edit(()=>{S.mel=S.mel.map((n,i)=>i===S.sel?f({...n}):n)})};
 const shift=d=>{const n=S.mel[S.sel];if(!n||n.p==null||n.p+d<36||n.p+d>84)return;alter(n=>(n.p+=d,n));beep(S.mel[S.sel].p)};
 const del=()=>{if(S.mel[S.sel])edit(()=>{S.mel=S.mel.filter((_,i)=>i!==S.sel);S.sel=Math.max(S.sel-1,S.mel.length?0:-1)})};
@@ -291,11 +309,23 @@ $('piano').onclick=e=>{const b=e.target.closest('button');if(b)add(+b.dataset.p)
 $('up').onclick=()=>shift(1);$('down').onclick=()=>shift(-1);$('short').onclick=()=>alter(n=>(n.d=Math.max(.5,n.d-.5),n));$('long').onclick=()=>alter(n=>(n.d=Math.min(16,n.d+.5),n));$('del').onclick=del;$('undo').onclick=()=>swap(hist,fut);$('redo').onclick=()=>swap(fut,hist);
 $('svg').onclick=e=>{const m=e.target.closest('.m');if(m){S.sel=+m.dataset.i;render();beep(S.mel[S.sel].p)}};
 $('svg').onkeydown=e=>{const k=e.key,f={ArrowLeft:()=>{S.sel=Math.max(0,S.sel-1);render();show()},ArrowRight:()=>{S.sel=Math.min(S.mel.length-1,S.sel+1);render();show()},ArrowUp:()=>shift(1),ArrowDown:()=>shift(-1),Delete:del,Backspace:del}[k];if(f){e.preventDefault();f()}};
-$('txt').onchange=e=>{const r=parse(e.target.value);if(!r.err&&total(r.mel)>256)r.err='more than 256 beats';$('txtErr').textContent=r.err?`Can't use "${r.err}". Notes run from C2 to C6, with lengths in quarter-beat steps.`:'';if(r.mel&&!r.err)edit(()=>{S.mel=r.mel;S.sel=r.mel.length-1})};
+$('txt').onchange=e=>{const r=parse(e.target.value);if(!r.err&&total(r.mel)>512)r.err='more than 512 beats';$('txtErr').textContent=r.err?`Can't use "${r.err}". Notes run from C2 to C6, with lengths in quarter-beat steps.`:'';if(r.mel&&!r.err)edit(()=>{S.mel=r.mel;S.sel=r.mel.length-1})};
+function useNotes(x,sig,name){stop();edit(()=>{S.mel=x.mel;S.sel=0;S.key='auto';S.shift=0;S.loaded=null;S.song=3;S.name=name.replace(/\.[a-z0-9]{2,5}$/i,'').slice(0,80);S.tempo=x.bpm;S.from=1;S.to=0;if(x.grid&&(sig===3||sig===4))S.bpb=sig;S.chords=suggest(S,detect(S.mel))});$('sc').scrollLeft=0;for(const i of['sTitle','sArtist','sVersion'])$(i).value='';$('fixBox').hidden=false}
+const said=(x,n)=>`Found ${x.mel.filter(n=>n.p!=null).length} notes and suggested chords.`+(x.grid?'':` The rhythm is a best guess at ${x.bpm} bpm, so check note lengths and beats in a bar.`)+(x.shift?` Moved ${Math.abs(x.shift)} octave${Math.abs(x.shift)>1?'s':''} ${x.shift>0?'up':'down'} to suit a ${V[S.lead].toLowerCase()}.`:'')+(x.cut?' Kept the first 512 beats.':'');
+let clip=null,busy=false;const mmss=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0'),secs=t=>{const m=/^\s*(?:(\d+):)?(\d+(?:\.\d+)?)\s*$/.exec(t);return m?(+m[1]||0)*60+ +m[2]:NaN};
+async function openAudio(blob,name,go){const M=$('midiMsg');$('fixBox').hidden=true;$('audBox').hidden=true;clip=null;if(blob.size>1.2e8){M.textContent='That file is over 120 MB. Use a shorter one, or save it as MP3.';return}M.textContent='Opening the audio…';let b;
+ try{const O=window.OfflineAudioContext||window.webkitOfflineAudioContext;b=await new O(1,16000,16000).decodeAudioData(await blob.arrayBuffer())}catch{M.textContent='This browser cannot read that file. Save it as MP3, M4A or WAV and try again. Songs downloaded inside Spotify or Apple Music are locked and will not open.';return}
+ const n=b.length,x=new Float32Array(n);for(let c=0;c<b.numberOfChannels;c++){const d=b.getChannelData(c);for(let i=0;i<n;i++)x[i]+=d[i]/b.numberOfChannels}clip={x,sr:b.sampleRate,name,dur:b.duration};$('aFrom').value='0:00';$('aTo').value=mmss(Math.min(Math.ceil(b.duration),240));if(go||b.duration<=60)return convert();$('audBox').hidden=false;M.textContent=`"${name}" is ${mmss(b.duration)} long. Choose the part you want, up to 4 minutes. One verse and chorus is often enough.`}
+async function convert(){if(!clip||busy)return;const M=$('midiMsg'),a=secs($('aFrom').value),z=Math.min(secs($('aTo').value),clip.dur);if(!(z-a>=.5)){M.textContent='Check the start and stop times.';return}if(z-a>241){M.textContent='Choose 4 minutes or less.';return}busy=true;$('aGo').disabled=true;const src=clip,part=src.x.slice(Math.round(a*src.sr),Math.round(z*src.sr));
+ try{const u=URL.createObjectURL(new Blob([yin+';'+toNotes+';onmessage=e=>postMessage({r:toNotes(yin(e.data.x,e.data.sr,p=>postMessage({p})))})'],{type:'text/javascript'})),w=new Worker(u),m=await new Promise((y,n)=>{w.onerror=n;w.onmessage=e=>'p'in e.data?M.textContent=`Listening for notes: ${Math.round(e.data.p*100)}%`:y(e.data.r);w.postMessage({x:part,sr:src.sr},[part.buffer])}).finally(()=>{w.terminate();URL.revokeObjectURL(u)}),x=m&&toMelody(m,S.lead);
+  if(!x||x.mel.filter(n=>n.p!=null).length<2)M.textContent='No clear tune found. Try a louder recording of one voice with no music behind it.';else{useNotes(x,0,src.name);M.textContent=(m.clear<.72?'This sounds like it has music or several voices in it, so many notes may be wrong. For a full song, take the vocal out first. ':'')+said(x)}}catch{M.textContent='Something went wrong while reading the audio. Try a shorter part.'}busy=false;$('aGo').disabled=false}
+$('aud').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)openAudio(f,f.name)};$('aGo').onclick=convert;
+const scale=k=>edit(()=>{if(k>1&&total(S.mel)*k>512)return;S.mel=S.mel.map(n=>({...n,d:Math.max(.25,Math.min(16,Math.round(n.d*k*4)/4))}));S.tempo=Math.max(40,Math.min(180,Math.round(S.tempo*k)));S.to=0;S.chords=suggest(S,detect(S.mel))});$('fHalf').onclick=()=>{stop();scale(.5)};$('fDbl').onclick=()=>{stop();scale(2)};
+let humR=null;$('hum').onclick=async()=>{if(humR){humR.stop();return}const M=$('midiMsg');if(rec){M.textContent='Stop the other recording first.';return}if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){M.textContent='This browser cannot record here. Open the page from its https:// address in Chrome or Safari.';return}stop();let mic;$('hum').disabled=true;try{mic=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}})}catch{M.textContent='The microphone is blocked. Allow it for this page in your browser, then try again.';$('hum').disabled=false;return}
+ const bits=[],m=humR=new MediaRecorder(mic),cap=setTimeout(()=>m.state==='recording'&&m.stop(),24e4);m.ondataavailable=e=>e.data.size&&bits.push(e.data);m.onstop=()=>{clearTimeout(cap);mic.getTracks().forEach(t=>t.stop());humR=null;$('hum').textContent='Hum it now';openAudio(new Blob(bits,{type:m.mimeType}),'My tune',true)};m.start();$('hum').disabled=false;$('hum').textContent='Stop and make parts';M.textContent='Listening. Hum or sing "da" on each note, at a steady speed.'};
 $('midi').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;let m=null,x=null;try{m=readMidi(await f.arrayBuffer());x=m&&toMelody(m,S.lead)}catch{}
- if(!x){$('midiMsg').textContent=m?'That file has no notes in it.':'That is not a MIDI file. Turn a recording into notes with Basic Pitch first.';return}
- stop();edit(()=>{S.mel=x.mel;S.sel=0;S.key='auto';S.shift=0;S.loaded=null;S.song=3;S.name=f.name.replace(/\.midi?$/i,'').slice(0,80);S.tempo=x.bpm;S.from=1;S.to=0;if(x.grid&&(m.sig===3||m.sig===4))S.bpb=m.sig;S.chords=suggest(S,detect(S.mel))});$('sc').scrollLeft=0;
- $('midiMsg').textContent=`Opened ${x.mel.filter(n=>n.p!=null).length} notes and suggested chords.`+(x.grid?'':` The rhythm is a best guess at ${x.bpm} bpm, so check note lengths and beats in a bar.`)+(x.shift?` Moved ${Math.abs(x.shift)} octave${Math.abs(x.shift)>1?'s':''} ${x.shift>0?'up':'down'} to suit a ${V[S.lead].toLowerCase()}.`:'')+(x.cut?' Kept the first 256 beats.':'')};
+ if(!x){$('midiMsg').textContent=m?'That file has no notes in it.':'That is not a MIDI file. For audio, use Open a song or recording.';return}
+ useNotes(x,m.sig,f.name);$('midiMsg').textContent=said(x)};
 $('saveRow').hidden=false;
 $('saveMidi').onclick=async()=>{if(!S.mel.some(n=>n.p!=null)){$('saveMsg').textContent='Add a melody first.';return}const P=V.map((name,ch)=>({name,ch,notes:H.parts[ch]})),z=zip([['all-parts.mid',writeMidi(P,S.tempo,S.bpb)],...P.filter(p=>p.notes.length).map(p=>[p.name.toLowerCase()+'.mid',writeMidi([p],S.tempo,S.bpb)])]);
  try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([z],{type:'application/zip'}));a.download='harmony-parts.zip';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);$('saveMsg').textContent='Saved. Unzip it, then open the .mid files in MuseScore Studio or OpenUtau.'}catch{$('saveMsg').textContent='Could not save here. Try a computer browser.'}};
@@ -316,11 +346,15 @@ function device(q){const all=get('hb-songs',[]),i=all.findIndex(s=>s.id===q.id),
  if(q.action==='update'){if(q.changed!==s.changed)return{ok:false,error:'changed'};const{by,...n}=q.song;return c({...n,old:was})}
  if(q.action==='previous')return s.old?c({...s.old,old:was}):{ok:false,error:'none'};if(q.action==='status')return c({status:q.status});if(q.action==='shift')return c({shift:q.shift});
  if(q.action==='main'){all.forEach(x=>{if(plain(x.title)===plain(s.title))x.main=false});return c({main:true})}return{ok:false,error:'song'}}
-async function ask(q,b=cur){let a;if(b===LOCAL)a=device(q);else try{const r=await fetch('https://script.google.com/macros/s/'+b.dep+'/exec',{method:'POST',body:JSON.stringify({...q,code:b.code}),redirect:'follow',signal:AbortSignal.timeout?.(45000)});a=await r.json()}catch{a={ok:false,error:'net'}}if(!a.ok)throw new Error(ERR[a.error]||ERR.busy);return a}
+async function ask(q,b=cur){let a;if(b===LOCAL)a=device(q);else try{const r=await fetch('https://script.google.com/macros/s/'+b.dep+'/exec',{method:'POST',body:JSON.stringify({...q,code:b.code}),redirect:'follow',signal:AbortSignal.timeout?.(45000)});a=await r.json()}catch{a={ok:false,error:'net'}}
+ const C=get('hb-cache',{}),k=bid(b);if(b!==LOCAL&&a.ok&&(q.action==='list'||q.action==='get')){const g=C[k]??={list:null,songs:{}};if(q.action==='list')g.list={group:a.group,songs:a.songs};else{delete g.songs[q.id];g.songs[q.id]={song:a.song,data:a.data};const ids=Object.keys(g.songs);if(ids.length>150)delete g.songs[ids[0]]}put('hb-cache',C)}
+ if(b!==LOCAL&&a.error==='code'&&C[k]){delete C[k];put('hb-cache',C)}
+ if(a.error==='net'&&C[k]){if(q.action==='list'&&C[k].list)return{ok:true,off:true,leader:false,rec:'none',group:C[k].list.group,songs:C[k].list.songs};if(q.action==='get'){if(C[k].songs[q.id])return{ok:true,...C[k].songs[q.id]};throw new Error('You are offline, and this song has not been opened on this device before.')}}
+ if(!a.ok)throw new Error(ERR[a.error]||ERR.busy);return a}
 const el=(t,o={},...k)=>{const e=Object.assign(document.createElement(t),o);e.append(...k);return e};
 function bankMenu(){$('bankSel').replaceChildren(...banks.map((b,i)=>el('option',{value:i,textContent:b.name})));$('bankSel').value=banks.indexOf(cur)}
-async function load(quiet){const n=++turn,b=cur;if(!quiet)$('bankMsg').textContent='Loading songs…';try{const a=await ask({action:'list'},b);if(n!==turn)return;info={leader:!!a.leader,approve:!!a.approve,rec:['on','off'].includes(a.rec)?a.rec:'none',songs:Array.isArray(a.songs)?a.songs:[]};if(b!==LOCAL&&a.group&&b.name!==a.group+(a.leader?' (leader)':'')){b.name=String(a.group).slice(0,60)+(a.leader?' (leader)':'');keepBanks();bankMenu()}
- if(S.loaded?.bank===bid(b)){const s=info.songs.find(s=>s.id===S.loaded.id);if(s)S.loaded.choir=+s.shift||0}$('bankMsg').textContent='';list();now()}catch(e){if(n!==turn)return;info={songs:[],leader:false,approve:false,rec:'none'};list();now();$('bankMsg').textContent=e.message}}
+async function load(quiet){const n=++turn,b=cur;if(!quiet)$('bankMsg').textContent='Loading songs…';try{const a=await ask({action:'list'},b);if(n!==turn)return;info={leader:!!a.leader,approve:!!a.approve,rec:['on','off'].includes(a.rec)?a.rec:'none',songs:Array.isArray(a.songs)?a.songs:[]};if(b!==LOCAL&&!a.off&&a.group&&b.name!==a.group+(a.leader?' (leader)':'')){b.name=String(a.group).slice(0,60)+(a.leader?' (leader)':'');keepBanks();bankMenu()}
+ if(S.loaded?.bank===bid(b)){const s=info.songs.find(s=>s.id===S.loaded.id);if(s)S.loaded.choir=+s.shift||0}$('bankMsg').textContent=a.off?'Offline. You can open songs that were opened on this device before.':'';list();now()}catch(e){if(n!==turn)return;info={songs:[],leader:false,approve:false,rec:'none'};list();now();$('bankMsg').textContent=e.message}}
 const keepBanks=()=>{put('hb-groups',banks.filter(b=>b!==LOCAL).map(({dep,code,name})=>({dep,code,name})));put('hb-current',bid(cur))};
 const line=s=>[s.artist,s.version,s.key,s.by&&'added by '+s.by].filter(Boolean).join(', ');
 async function act(q,btn){btn.disabled=true;try{await ask(q);await load(true)}catch(e){$('bankMsg').textContent=e.message;btn.disabled=false}}
@@ -380,8 +414,10 @@ async function recList(){const b=cur;$('recsMsg').textContent='Loading…';try{c
 $('recIn').ontoggle=()=>{if($('recIn').open)recList()};
 function join(t){const m=/#bank=([\w-]{10,})&code=([0-9a-f]{32})$/.exec(String(t).trim());if(!m)return false;let b=banks.find(b=>b.dep===m[1]&&b.code===m[2]);if(!b){b={dep:m[1],code:m[2],name:'New group'};banks.push(b)}cur=b;keepBanks();bankMenu();return true}
 $('gAdd').onclick=()=>{if(join($('gLink').value)){$('gLink').value='';$('gMsg').textContent='Group added.';load()}else $('gMsg').textContent='That is not a full group link. Copy the whole link from the leader.'};
-$('gDel').onclick=()=>{banks=banks.filter(b=>b!==cur);cur=LOCAL;keepBanks();if(/#bank=/.test(location.hash))history.replaceState(null,'',location.pathname+location.search);bankMenu();$('gMsg').textContent='Removed from this device. The group\'s songs are still in its bank.';load()};
+$('gDel').onclick=()=>{const C=get('hb-cache',{});delete C[bid(cur)];put('hb-cache',C);banks=banks.filter(b=>b!==cur);cur=LOCAL;keepBanks();if(/#bank=/.test(location.hash))history.replaceState(null,'',location.pathname+location.search);bankMenu();$('gMsg').textContent='Removed from this device. The group\'s songs are still in its bank.';load()};
 addEventListener('hashchange',()=>{if(join(location.hash))load()});
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(()=>{$('offTxt').hidden=false;$('offTxt').textContent='Ready to use offline on this device. On iPhone or iPad, use Share, then Add to Home Screen, and paste your group link there once.'}).catch(()=>{});
+let ip=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ip=e;$('inst').hidden=false});$('inst').onclick=async()=>{$('inst').hidden=true;ip?.prompt();ip=null};addEventListener('online',()=>load(true));
 join(location.hash);bankMenu();boot();load();
 }
 </script></body></html>
