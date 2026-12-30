@@ -47,7 +47,7 @@
   const names = { parts: 'Song to harmony', practise: 'Practise', help: 'Help' };
   const steps = {
     practise: ['Pick a song, or a built-in tune at the top.', 'Press Solo on your part, then Play.', 'Turn Solo off, press Mute, and sing it yourself.'],
-    parts: ['Get the voice only: put the song in <a href="https://vocalremover.org/" target="_blank" rel="noopener">Vocal Remover</a>.', 'Press Open a song or recording, choose the vocal file, then Turn into four parts.', 'Go to Practise and sing your part.'],
+    parts: ['Put the song in <a href="https://vocalremover.org/" target="_blank" rel="noopener">Vocal Remover</a>. Download the vocal file, not the music one.', 'Press Open a song or recording, choose the vocal file, then Turn into four parts.', 'Go to Practise and sing your part.'],
     help: []
   };
   const guide = document.createElement('ol');
