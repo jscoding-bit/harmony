@@ -442,4 +442,5 @@ if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.s
 let ip=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ip=e;$('inst').hidden=false});$('inst').onclick=async()=>{$('inst').hidden=true;ip?.prompt();ip=null};addEventListener('online',()=>load(true));
 join(location.hash);bankMenu();boot();load();loadSound(S.sound);
 }
-</script></body></html>
+</script><script src="simple-view.js"></script>
+</body></html>
